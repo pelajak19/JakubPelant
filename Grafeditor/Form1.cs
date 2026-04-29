@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,9 +13,14 @@ namespace Grafeditor
 {
     public partial class formMain : Form
     {
+        Point mintMouseCoords;
+        Point currentMouseCoords;
+
         int a;
         //objekt pro kreslení
         Graphics mobjGrafika;
+        Bitmap mobjBitmapa;
+        bool kreslim = false;
 
         //------------------------------------
         //kostruktor
@@ -32,30 +38,126 @@ namespace Grafeditor
         private void formMain_Load(object sender, EventArgs e)
         {
             //vytvoreni grafiky na picturebox
-            mobjGrafika = pbPlatno.CreateGraphics();
 
-
+            mobjBitmapa = new Bitmap(500, 300);
+            mobjGrafika = Graphics.FromImage(mobjBitmapa);
+            pbPlatno.Image = mobjBitmapa;
+                   
         }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            Pen lobjPero;
-
-            lobjPero = new Pen(Color.FromArgb(255, 0, 0),5);
-            
-            mobjGrafika.DrawLine(lobjPero, 0, 0, 100, 100);
-
-            mobjGrafika.DrawEllipse(lobjPero, 100, 100, 50, 50);
-
-            mobjGrafika.FillEllipse(Brushes.Cornsilk, 200, 100, 50, 100);
-        }
-
+               
+        
         //------------------------------------
         //pohyb myši nad plátnem
         //------------------------------------
         private void pbPlatno_MouseMove(object sender, MouseEventArgs e)
         {
             lblSouradniceMysi.Text="x: " + e.X + ",y: " + e.Y;
+            if (kreslim)
+            {
+                currentMouseCoords.X = e.X;
+                currentMouseCoords.Y = e.Y;
+                pbPlatno.Refresh();
+            }
+        }
+
+        //-----------------------------------------------
+        // stisk tlacitka myši nad plátnem
+        //-----------------------------------------------
+        private void pbPlatno_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                kreslim = true;
+                mintMouseCoords.X = e.X;
+                mintMouseCoords.Y = e.Y;
+                currentMouseCoords.X = e.X;
+                currentMouseCoords.Y = e.Y;
+
+
+            }
+        }
+       
+        //po zvednutí prstu z myši, vykreselní čáry
+        private void pbPlatno_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                kreslim = false;
+                mobjGrafika.DrawLine(Pens.Black, mintMouseCoords.X, mintMouseCoords.Y, e.X, e.Y);
+                pbPlatno.Refresh();
+
+            }
+        }
+        //kreslení neviditelné čáry při pohybu myši
+
+        private void pbPlatno_Paint(object sender, PaintEventArgs e)
+        {
+            if (kreslim)
+            {
+                e.Graphics.DrawLine(Pens.Red, mintMouseCoords.X, mintMouseCoords.Y, currentMouseCoords.X, currentMouseCoords.Y);
+            }
+
+        }
+        private void btClear_Click(object sender, EventArgs e)
+        {
+            mobjGrafika.Clear(Color.White);
+            pbPlatno.Refresh();
+
+        }
+        //------------------------------------------
+        //menu - Nový
+        //------------------------------------------
+        private void novýToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            //vycistit grafiku
+            mobjGrafika.Clear(Color.White);
+
+            //vycistit bitmapu
+            pbPlatno.Refresh();
+
+            //bitmapa na screen
+            mobjGrafika.DrawImage(mobjBitmapa, 0, 0);
+        }
+
+       
+
+        //------------------------------------------
+        //menu - uložit soubor
+        //------------------------------------------
+        private void uložitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string lstrFileName;
+            //otevřít dialog
+            saveFileDialog1.ShowDialog(this);
+            lstrFileName = saveFileDialog1.FileName + ".png";
+
+            //uloit obrázek
+            mobjBitmapa.Save(lstrFileName,ImageFormat.Png);
+        }
+        
+        //------------------------------------------
+        //menu - otevřít soubor
+        //------------------------------------------
+        private void otevřítToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string lstrFileName;
+
+            //otevřít dialog
+            openFileDialog1.ShowDialog();
+            lstrFileName = openFileDialog1.FileName;
+
+            //otevřít z disku
+            mobjBitmapa = new Bitmap(lstrFileName);
+
+
+            //bitmapa na screen
+            //mobjGrafika.DrawImage(mobjBitmapa, 0, 0);
+            pbPlatno.Image = mobjBitmapa;
+        }
+
+        private void konecToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }
