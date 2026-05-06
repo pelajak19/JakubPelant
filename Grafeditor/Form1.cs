@@ -21,6 +21,9 @@ namespace Grafeditor
         Graphics mobjGrafika;
         Bitmap mobjBitmapa;
         bool kreslim = false;
+        Pen aktualniPero = new Pen(Color.Black, 2);
+        Color hlavniBarva = Color.Black;
+        Color vedlejsiBarva = Color.White;
 
         //------------------------------------
         //kostruktor
@@ -42,7 +45,9 @@ namespace Grafeditor
             mobjBitmapa = new Bitmap(500, 300);
             mobjGrafika = Graphics.FromImage(mobjBitmapa);
             pbPlatno.Image = mobjBitmapa;
-                   
+            pbAktualniBarva.BackColor = hlavniBarva;
+            pbBarvaPozadí.BackColor = vedlejsiBarva;
+
         }
                
         
@@ -65,16 +70,22 @@ namespace Grafeditor
         //-----------------------------------------------
         private void pbPlatno_MouseDown(object sender, MouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Left)
-            {
+            
                 kreslim = true;
+
                 mintMouseCoords.X = e.X;
                 mintMouseCoords.Y = e.Y;
                 currentMouseCoords.X = e.X;
                 currentMouseCoords.Y = e.Y;
 
+                if (e.Button == MouseButtons.Left)
+                    aktualniPero.Color = hlavniBarva;
 
-            }
+                if (e.Button == MouseButtons.Right)
+                    aktualniPero.Color = vedlejsiBarva;
+
+
+            
         }
        
         //po zvednutí prstu z myši, vykreselní čáry
@@ -83,7 +94,7 @@ namespace Grafeditor
             if (e.Button == MouseButtons.Left)
             {
                 kreslim = false;
-                mobjGrafika.DrawLine(Pens.Black, mintMouseCoords.X, mintMouseCoords.Y, e.X, e.Y);
+                mobjGrafika.DrawLine(aktualniPero, mintMouseCoords.X, mintMouseCoords.Y, e.X, e.Y);
                 pbPlatno.Refresh();
 
             }
@@ -94,7 +105,7 @@ namespace Grafeditor
         {
             if (kreslim)
             {
-                e.Graphics.DrawLine(Pens.Red, mintMouseCoords.X, mintMouseCoords.Y, currentMouseCoords.X, currentMouseCoords.Y);
+                e.Graphics.DrawLine(aktualniPero, mintMouseCoords.X, mintMouseCoords.Y, currentMouseCoords.X, currentMouseCoords.Y);
             }
 
         }
@@ -158,6 +169,80 @@ namespace Grafeditor
         private void konecToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        //------------------------------------------
+        //změny barev
+        //------------------------------------------
+
+        private void pbRed_Click(object sender, EventArgs e)
+        {
+            //červená barva
+            if (Control.MouseButtons == MouseButtons.Left)
+                pbAktualniBarva.BackColor = Color.Red;
+
+            else if (Control.MouseButtons == MouseButtons.Right)
+                pbBarvaPozadí.BackColor = Color.Red; 
+            
+        }
+
+        private void pbYellow_Click(object sender, EventArgs e)
+        {
+            //žlutá barva
+            if (Control.MouseButtons == MouseButtons.Left)
+                pbAktualniBarva.BackColor = Color.Yellow;
+
+            else if (Control.MouseButtons == MouseButtons.Right)
+                pbBarvaPozadí.BackColor = Color.Yellow;
+        }
+
+        private void pbBlue_Click(object sender, EventArgs e)
+        {
+            //modrá barva
+            if (Control.MouseButtons == MouseButtons.Left)
+                pbAktualniBarva.BackColor = Color.Blue;
+
+            else if (Control.MouseButtons == MouseButtons.Right)
+                pbBarvaPozadí.BackColor = Color.Blue;
+        }
+
+        private void pbWhite_Click(object sender, EventArgs e)
+        {
+            //bílá barva
+            if (Control.MouseButtons == MouseButtons.Left)
+                pbAktualniBarva.BackColor = Color.White;
+
+            else if (Control.MouseButtons == MouseButtons.Right)
+                pbBarvaPozadí.BackColor = Color.White;
+        }
+
+        private void pbBlack_Click(object sender, EventArgs e)
+        {
+            //černá barva
+            if (Control.MouseButtons == MouseButtons.Left)
+                pbAktualniBarva.BackColor = Color.Black;
+
+            else if (Control.MouseButtons == MouseButtons.Right)
+                pbBarvaPozadí.BackColor = Color.Black;
+        }
+
+        private void btMore_Click(object sender, EventArgs e)
+        {
+
+        }
+        //------------------------------------------
+        //změny barvy aktuální hlavní barvy a barvy pozadí
+        //------------------------------------------
+        private void pbAktualniBarva_BackColorChanged(object sender, EventArgs e)
+        {
+            //aktuální hlavní barva
+            hlavniBarva = pbAktualniBarva.BackColor;
+        }
+
+        private void pbBarvaPozadí_BackColorChanged(object sender, EventArgs e)
+        {
+            //aktuální vedlejší barva
+            vedlejsiBarva = pbBarvaPozadí.BackColor;
         }
     }
 }

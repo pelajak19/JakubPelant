@@ -40,16 +40,38 @@
             this.btClear = new System.Windows.Forms.Button();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.pbBlack = new System.Windows.Forms.PictureBox();
+            this.btMore = new System.Windows.Forms.Button();
+            this.pbWhite = new System.Windows.Forms.PictureBox();
+            this.pbBlue = new System.Windows.Forms.PictureBox();
+            this.pbYellow = new System.Windows.Forms.PictureBox();
+            this.pbRed = new System.Windows.Forms.PictureBox();
+            this.pbAktualniBarva = new System.Windows.Forms.PictureBox();
+            this.pbBarvaPozadí = new System.Windows.Forms.PictureBox();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.trackBar1 = new System.Windows.Forms.TrackBar();
+            this.textBox1 = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.pbPlatno)).BeginInit();
             this.statusStrip1.SuspendLayout();
             this.menuStrip1.SuspendLayout();
+            this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbBlack)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbWhite)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbBlue)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbYellow)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbRed)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbAktualniBarva)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbBarvaPozadí)).BeginInit();
+            this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).BeginInit();
             this.SuspendLayout();
             // 
             // pbPlatno
             // 
             this.pbPlatno.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.pbPlatno.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.pbPlatno.Location = new System.Drawing.Point(12, 12);
+            this.pbPlatno.Location = new System.Drawing.Point(141, 126);
             this.pbPlatno.Name = "pbPlatno";
             this.pbPlatno.Size = new System.Drawing.Size(500, 300);
             this.pbPlatno.TabIndex = 0;
@@ -63,9 +85,9 @@
             // 
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.lblSouradniceMysi});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 403);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 453);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(613, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(692, 22);
             this.statusStrip1.TabIndex = 2;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -81,7 +103,7 @@
             this.toolStripMenuItem2});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(613, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(692, 24);
             this.menuStrip1.TabIndex = 3;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -106,27 +128,27 @@
             // otevřítToolStripMenuItem
             // 
             this.otevřítToolStripMenuItem.Name = "otevřítToolStripMenuItem";
-            this.otevřítToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.otevřítToolStripMenuItem.Size = new System.Drawing.Size(110, 22);
             this.otevřítToolStripMenuItem.Text = "Otevřít";
             this.otevřítToolStripMenuItem.Click += new System.EventHandler(this.otevřítToolStripMenuItem_Click);
             // 
             // uložitToolStripMenuItem
             // 
             this.uložitToolStripMenuItem.Name = "uložitToolStripMenuItem";
-            this.uložitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.uložitToolStripMenuItem.Size = new System.Drawing.Size(110, 22);
             this.uložitToolStripMenuItem.Text = "Uložit";
             this.uložitToolStripMenuItem.Click += new System.EventHandler(this.uložitToolStripMenuItem_Click);
             // 
             // konecToolStripMenuItem
             // 
             this.konecToolStripMenuItem.Name = "konecToolStripMenuItem";
-            this.konecToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.konecToolStripMenuItem.Size = new System.Drawing.Size(110, 22);
             this.konecToolStripMenuItem.Text = "Konec";
             this.konecToolStripMenuItem.Click += new System.EventHandler(this.konecToolStripMenuItem_Click);
             // 
             // btClear
             // 
-            this.btClear.Location = new System.Drawing.Point(518, 27);
+            this.btClear.Location = new System.Drawing.Point(24, 393);
             this.btClear.Name = "btClear";
             this.btClear.Size = new System.Drawing.Size(75, 23);
             this.btClear.TabIndex = 4;
@@ -138,11 +160,134 @@
             // 
             this.openFileDialog1.FileName = "openFileDialog1";
             // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.pbBlack);
+            this.panel1.Controls.Add(this.btMore);
+            this.panel1.Controls.Add(this.pbWhite);
+            this.panel1.Controls.Add(this.pbBlue);
+            this.panel1.Controls.Add(this.pbYellow);
+            this.panel1.Controls.Add(this.pbRed);
+            this.panel1.Controls.Add(this.pbAktualniBarva);
+            this.panel1.Controls.Add(this.pbBarvaPozadí);
+            this.panel1.Location = new System.Drawing.Point(12, 27);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(107, 302);
+            this.panel1.TabIndex = 5;
+            // 
+            // pbBlack
+            // 
+            this.pbBlack.BackColor = System.Drawing.Color.Black;
+            this.pbBlack.Location = new System.Drawing.Point(12, 204);
+            this.pbBlack.Name = "pbBlack";
+            this.pbBlack.Size = new System.Drawing.Size(32, 29);
+            this.pbBlack.TabIndex = 7;
+            this.pbBlack.TabStop = false;
+            this.pbBlack.Click += new System.EventHandler(this.pbBlack_Click);
+            // 
+            // btMore
+            // 
+            this.btMore.Location = new System.Drawing.Point(12, 239);
+            this.btMore.Name = "btMore";
+            this.btMore.Size = new System.Drawing.Size(32, 32);
+            this.btMore.TabIndex = 6;
+            this.btMore.Text = "...";
+            this.btMore.UseVisualStyleBackColor = true;
+            this.btMore.Click += new System.EventHandler(this.btMore_Click);
+            // 
+            // pbWhite
+            // 
+            this.pbWhite.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.pbWhite.Location = new System.Drawing.Point(12, 169);
+            this.pbWhite.Name = "pbWhite";
+            this.pbWhite.Size = new System.Drawing.Size(32, 29);
+            this.pbWhite.TabIndex = 5;
+            this.pbWhite.TabStop = false;
+            this.pbWhite.Click += new System.EventHandler(this.pbWhite_Click);
+            // 
+            // pbBlue
+            // 
+            this.pbBlue.BackColor = System.Drawing.Color.Blue;
+            this.pbBlue.Location = new System.Drawing.Point(12, 134);
+            this.pbBlue.Name = "pbBlue";
+            this.pbBlue.Size = new System.Drawing.Size(32, 29);
+            this.pbBlue.TabIndex = 4;
+            this.pbBlue.TabStop = false;
+            this.pbBlue.Click += new System.EventHandler(this.pbBlue_Click);
+            // 
+            // pbYellow
+            // 
+            this.pbYellow.BackColor = System.Drawing.Color.Yellow;
+            this.pbYellow.Location = new System.Drawing.Point(12, 99);
+            this.pbYellow.Name = "pbYellow";
+            this.pbYellow.Size = new System.Drawing.Size(32, 29);
+            this.pbYellow.TabIndex = 3;
+            this.pbYellow.TabStop = false;
+            this.pbYellow.Click += new System.EventHandler(this.pbYellow_Click);
+            // 
+            // pbRed
+            // 
+            this.pbRed.BackColor = System.Drawing.Color.Red;
+            this.pbRed.Location = new System.Drawing.Point(12, 64);
+            this.pbRed.Name = "pbRed";
+            this.pbRed.Size = new System.Drawing.Size(32, 29);
+            this.pbRed.TabIndex = 2;
+            this.pbRed.TabStop = false;
+            this.pbRed.Click += new System.EventHandler(this.pbRed_Click);
+            // 
+            // pbAktualniBarva
+            // 
+            this.pbAktualniBarva.BackColor = System.Drawing.Color.Black;
+            this.pbAktualniBarva.Location = new System.Drawing.Point(30, 29);
+            this.pbAktualniBarva.Name = "pbAktualniBarva";
+            this.pbAktualniBarva.Size = new System.Drawing.Size(32, 29);
+            this.pbAktualniBarva.TabIndex = 1;
+            this.pbAktualniBarva.TabStop = false;
+            this.pbAktualniBarva.BackColorChanged += new System.EventHandler(this.pbAktualniBarva_BackColorChanged);
+            // 
+            // pbBarvaPozadí
+            // 
+            this.pbBarvaPozadí.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.pbBarvaPozadí.Location = new System.Drawing.Point(12, 13);
+            this.pbBarvaPozadí.Name = "pbBarvaPozadí";
+            this.pbBarvaPozadí.Size = new System.Drawing.Size(32, 29);
+            this.pbBarvaPozadí.TabIndex = 0;
+            this.pbBarvaPozadí.TabStop = false;
+            this.pbBarvaPozadí.BackColorChanged += new System.EventHandler(this.pbBarvaPozadí_BackColorChanged);
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Controls.Add(this.trackBar1);
+            this.groupBox1.Controls.Add(this.textBox1);
+            this.groupBox1.Location = new System.Drawing.Point(140, 34);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(501, 85);
+            this.groupBox1.TabIndex = 6;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "groupBox1";
+            // 
+            // trackBar1
+            // 
+            this.trackBar1.Location = new System.Drawing.Point(16, 22);
+            this.trackBar1.Name = "trackBar1";
+            this.trackBar1.Size = new System.Drawing.Size(253, 45);
+            this.trackBar1.TabIndex = 1;
+            // 
+            // textBox1
+            // 
+            this.textBox1.Location = new System.Drawing.Point(288, 22);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(183, 20);
+            this.textBox1.TabIndex = 0;
+            this.textBox1.Text = "1";
+            // 
             // formMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(613, 425);
+            this.ClientSize = new System.Drawing.Size(692, 475);
+            this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.btClear);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.menuStrip1);
@@ -156,6 +301,17 @@
             this.statusStrip1.PerformLayout();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
+            this.panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pbBlack)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbWhite)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbBlue)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbYellow)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbRed)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbAktualniBarva)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbBarvaPozadí)).EndInit();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -175,6 +331,18 @@
         private System.Windows.Forms.Button btClear;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
         private System.Windows.Forms.OpenFileDialog openFileDialog1;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.PictureBox pbAktualniBarva;
+        private System.Windows.Forms.PictureBox pbBarvaPozadí;
+        private System.Windows.Forms.Button btMore;
+        private System.Windows.Forms.PictureBox pbWhite;
+        private System.Windows.Forms.PictureBox pbBlue;
+        private System.Windows.Forms.PictureBox pbYellow;
+        private System.Windows.Forms.PictureBox pbRed;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.PictureBox pbBlack;
+        private System.Windows.Forms.TrackBar trackBar1;
     }
 }
 
