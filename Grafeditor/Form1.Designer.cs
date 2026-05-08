@@ -50,8 +50,8 @@
             this.pbAktualniBarva = new System.Windows.Forms.PictureBox();
             this.pbBarvaPozadí = new System.Windows.Forms.PictureBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.trackBar1 = new System.Windows.Forms.TrackBar();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.tbTloustka = new System.Windows.Forms.TrackBar();
+            this.txtBoxTloustka = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.pbPlatno)).BeginInit();
             this.statusStrip1.SuspendLayout();
             this.menuStrip1.SuspendLayout();
@@ -64,7 +64,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pbAktualniBarva)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbBarvaPozadí)).BeginInit();
             this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbTloustka)).BeginInit();
             this.SuspendLayout();
             // 
             // pbPlatno
@@ -148,9 +148,10 @@
             // 
             // btClear
             // 
-            this.btClear.Location = new System.Drawing.Point(24, 393);
+            this.btClear.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.btClear.Location = new System.Drawing.Point(12, 335);
             this.btClear.Name = "btClear";
-            this.btClear.Size = new System.Drawing.Size(75, 23);
+            this.btClear.Size = new System.Drawing.Size(107, 91);
             this.btClear.TabIndex = 4;
             this.btClear.Text = "Vyčistit";
             this.btClear.UseVisualStyleBackColor = true;
@@ -183,7 +184,7 @@
             this.pbBlack.Size = new System.Drawing.Size(32, 29);
             this.pbBlack.TabIndex = 7;
             this.pbBlack.TabStop = false;
-            this.pbBlack.Click += new System.EventHandler(this.pbBlack_Click);
+            this.pbBlack.MouseDown += new System.Windows.Forms.MouseEventHandler(this.pbBlack_MouseDown);
             // 
             // btMore
             // 
@@ -193,7 +194,6 @@
             this.btMore.TabIndex = 6;
             this.btMore.Text = "...";
             this.btMore.UseVisualStyleBackColor = true;
-            this.btMore.Click += new System.EventHandler(this.btMore_Click);
             // 
             // pbWhite
             // 
@@ -203,7 +203,7 @@
             this.pbWhite.Size = new System.Drawing.Size(32, 29);
             this.pbWhite.TabIndex = 5;
             this.pbWhite.TabStop = false;
-            this.pbWhite.Click += new System.EventHandler(this.pbWhite_Click);
+            this.pbWhite.MouseDown += new System.Windows.Forms.MouseEventHandler(this.pbWhite_MouseDown);
             // 
             // pbBlue
             // 
@@ -213,7 +213,7 @@
             this.pbBlue.Size = new System.Drawing.Size(32, 29);
             this.pbBlue.TabIndex = 4;
             this.pbBlue.TabStop = false;
-            this.pbBlue.Click += new System.EventHandler(this.pbBlue_Click);
+            this.pbBlue.MouseDown += new System.Windows.Forms.MouseEventHandler(this.pbBlue_MouseDown);
             // 
             // pbYellow
             // 
@@ -223,7 +223,7 @@
             this.pbYellow.Size = new System.Drawing.Size(32, 29);
             this.pbYellow.TabIndex = 3;
             this.pbYellow.TabStop = false;
-            this.pbYellow.Click += new System.EventHandler(this.pbYellow_Click);
+            this.pbYellow.MouseDown += new System.Windows.Forms.MouseEventHandler(this.pbYellow_MouseDown);
             // 
             // pbRed
             // 
@@ -233,7 +233,7 @@
             this.pbRed.Size = new System.Drawing.Size(32, 29);
             this.pbRed.TabIndex = 2;
             this.pbRed.TabStop = false;
-            this.pbRed.Click += new System.EventHandler(this.pbRed_Click);
+            this.pbRed.MouseDown += new System.Windows.Forms.MouseEventHandler(this.pbRed_MouseDown);
             // 
             // pbAktualniBarva
             // 
@@ -243,7 +243,6 @@
             this.pbAktualniBarva.Size = new System.Drawing.Size(32, 29);
             this.pbAktualniBarva.TabIndex = 1;
             this.pbAktualniBarva.TabStop = false;
-            this.pbAktualniBarva.BackColorChanged += new System.EventHandler(this.pbAktualniBarva_BackColorChanged);
             // 
             // pbBarvaPozadí
             // 
@@ -253,33 +252,33 @@
             this.pbBarvaPozadí.Size = new System.Drawing.Size(32, 29);
             this.pbBarvaPozadí.TabIndex = 0;
             this.pbBarvaPozadí.TabStop = false;
-            this.pbBarvaPozadí.BackColorChanged += new System.EventHandler(this.pbBarvaPozadí_BackColorChanged);
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.trackBar1);
-            this.groupBox1.Controls.Add(this.textBox1);
+            this.groupBox1.Controls.Add(this.tbTloustka);
+            this.groupBox1.Controls.Add(this.txtBoxTloustka);
             this.groupBox1.Location = new System.Drawing.Point(140, 34);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(501, 85);
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "groupBox1";
+            this.groupBox1.Text = "Tloušťka čáry";
             // 
-            // trackBar1
+            // tbTloustka
             // 
-            this.trackBar1.Location = new System.Drawing.Point(16, 22);
-            this.trackBar1.Name = "trackBar1";
-            this.trackBar1.Size = new System.Drawing.Size(253, 45);
-            this.trackBar1.TabIndex = 1;
+            this.tbTloustka.Location = new System.Drawing.Point(16, 22);
+            this.tbTloustka.Name = "tbTloustka";
+            this.tbTloustka.Size = new System.Drawing.Size(253, 45);
+            this.tbTloustka.TabIndex = 1;
+            this.tbTloustka.Scroll += new System.EventHandler(this.tbTloustka_Scroll);
             // 
-            // textBox1
+            // txtBoxTloustka
             // 
-            this.textBox1.Location = new System.Drawing.Point(288, 22);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(183, 20);
-            this.textBox1.TabIndex = 0;
-            this.textBox1.Text = "1";
+            this.txtBoxTloustka.Location = new System.Drawing.Point(288, 22);
+            this.txtBoxTloustka.Name = "txtBoxTloustka";
+            this.txtBoxTloustka.Size = new System.Drawing.Size(183, 20);
+            this.txtBoxTloustka.TabIndex = 0;
+            this.txtBoxTloustka.Text = "1";
             // 
             // formMain
             // 
@@ -311,7 +310,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pbBarvaPozadí)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbTloustka)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -340,9 +339,9 @@
         private System.Windows.Forms.PictureBox pbYellow;
         private System.Windows.Forms.PictureBox pbRed;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtBoxTloustka;
         private System.Windows.Forms.PictureBox pbBlack;
-        private System.Windows.Forms.TrackBar trackBar1;
+        private System.Windows.Forms.TrackBar tbTloustka;
     }
 }
 

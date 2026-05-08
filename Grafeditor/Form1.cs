@@ -13,22 +13,55 @@ namespace Grafeditor
 {
     public partial class formMain : Form
     {
+        /// <summary>
+        /// Aktuální bod myši při kreslení
+        /// </summary>
         Point mintMouseCoords;
+
+        /// <summary>
+        /// Aktuální bod při pohybu myši
+        /// </summary>
         Point currentMouseCoords;
 
-        int a;
-        //objekt pro kreslení
+        /// <summary>
+        /// Objekt pro kreslení na bitmapu (plátno)
+        /// </summary>
         Graphics mobjGrafika;
+
+        /// <summary>
+        /// Bitmapa (plátno kreslení)
+        /// </summary>
         Bitmap mobjBitmapa;
+
+        /// <summary>
+        /// Indikuje zda uživatel kreslí
+        /// </summary>
         bool kreslim = false;
+
+        /// <summary>
+        /// Pero pro hlavní kreslení (výplň čáry)
+        /// </summary>
         Pen aktualniPero = new Pen(Color.Black, 2);
+
+        /// <summary>
+        /// Pero pro obrys čáry
+        /// </summary>
+        Pen peroObrys = new Pen(Color.White, 4);
+
+        /// <summary>
+        /// Barva hlavního kreslení
+        /// </summary>
         Color hlavniBarva = Color.Black;
+
+        /// <summary>
+        /// Barva sekundární (pravé tlačítko)
+        /// </summary>
         Color vedlejsiBarva = Color.White;
+        
 
         //------------------------------------
         //kostruktor
         //------------------------------------
-
         public formMain()
         {
             InitializeComponent();
@@ -37,31 +70,34 @@ namespace Grafeditor
         //------------------------------------
         //základní nastavení při nahrání formu
         //------------------------------------
-
         private void formMain_Load(object sender, EventArgs e)
         {
             //vytvoreni grafiky na picturebox
-
-            mobjBitmapa = new Bitmap(500, 300);
+            mobjBitmapa = new Bitmap(pbPlatno.Width, pbPlatno.Height);
             mobjGrafika = Graphics.FromImage(mobjBitmapa);
             pbPlatno.Image = mobjBitmapa;
+
+            //nastavení výchozích barev a tloušťky čáry
             pbAktualniBarva.BackColor = hlavniBarva;
             pbBarvaPozadí.BackColor = vedlejsiBarva;
+            tbTloustka.Minimum = 1;
+            tbTloustka.Maximum = 20;
+            tbTloustka.Value = 2;
+            txtBoxTloustka.Text = tbTloustka.Value.ToString();
 
         }
-               
-        
+
         //------------------------------------
         //pohyb myši nad plátnem
         //------------------------------------
         private void pbPlatno_MouseMove(object sender, MouseEventArgs e)
         {
-            lblSouradniceMysi.Text="x: " + e.X + ",y: " + e.Y;
+            lblSouradniceMysi.Text = "x: " + e.X + ",y: " + e.Y;
             if (kreslim)
             {
                 currentMouseCoords.X = e.X;
                 currentMouseCoords.Y = e.Y;
-                pbPlatno.Refresh();
+                pbPlatno.Invalidate();
             }
         }
 
@@ -70,51 +106,65 @@ namespace Grafeditor
         //-----------------------------------------------
         private void pbPlatno_MouseDown(object sender, MouseEventArgs e)
         {
-            
-                kreslim = true;
 
-                mintMouseCoords.X = e.X;
-                mintMouseCoords.Y = e.Y;
-                currentMouseCoords.X = e.X;
-                currentMouseCoords.Y = e.Y;
+            kreslim = true;
 
-                if (e.Button == MouseButtons.Left)
-                    aktualniPero.Color = hlavniBarva;
+            mintMouseCoords.X = e.X;
+            mintMouseCoords.Y = e.Y;
+            currentMouseCoords.X = e.X;
+            currentMouseCoords.Y = e.Y;
 
-                if (e.Button == MouseButtons.Right)
-                    aktualniPero.Color = vedlejsiBarva;
+            //kreslení levým tlačítkem, nastavení barev pro kreslení a obrys
+            if (e.Button == MouseButtons.Left)
+            {
+                aktualniPero.Color = hlavniBarva;
+                peroObrys.Color = vedlejsiBarva;
+            }
 
+            //kreslení pravým tlačítkem, nastavení barev pro kreslení a obrys
+            if (e.Button == MouseButtons.Right)
+            {
+                aktualniPero.Color = vedlejsiBarva;
+                peroObrys.Color = hlavniBarva;
+            }
 
-            
         }
-       
+
         //po zvednutí prstu z myši, vykreselní čáry
         private void pbPlatno_MouseUp(object sender, MouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Left)
-            {
-                kreslim = false;
-                mobjGrafika.DrawLine(aktualniPero, mintMouseCoords.X, mintMouseCoords.Y, e.X, e.Y);
-                pbPlatno.Refresh();
+            kreslim = false;
+            
+            //obrysová čára
+            mobjGrafika.DrawLine(peroObrys, mintMouseCoords.X, mintMouseCoords.Y, e.X, e.Y);
 
-            }
+            //vnitrni čára
+            mobjGrafika.DrawLine(aktualniPero, mintMouseCoords.X, mintMouseCoords.Y, e.X, e.Y);
+            pbPlatno.Invalidate();
+
         }
-        //kreslení neviditelné čáry při pohybu myši
 
+        //kreslení neviditelné čáry při pohybu myši
         private void pbPlatno_Paint(object sender, PaintEventArgs e)
         {
             if (kreslim)
             {
+                e.Graphics.DrawLine(peroObrys, mintMouseCoords.X, mintMouseCoords.Y, currentMouseCoords.X, currentMouseCoords.Y);   
                 e.Graphics.DrawLine(aktualniPero, mintMouseCoords.X, mintMouseCoords.Y, currentMouseCoords.X, currentMouseCoords.Y);
             }
 
         }
+
+        //------------------------------------------
+        //tlačítko vymazat
+        //------------------------------------------
         private void btClear_Click(object sender, EventArgs e)
         {
             mobjGrafika.Clear(Color.White);
-            pbPlatno.Refresh();
+            pbPlatno.Invalidate();
 
         }
+
         //------------------------------------------
         //menu - Nový
         //------------------------------------------
@@ -124,13 +174,9 @@ namespace Grafeditor
             mobjGrafika.Clear(Color.White);
 
             //vycistit bitmapu
-            pbPlatno.Refresh();
-
-            //bitmapa na screen
-            mobjGrafika.DrawImage(mobjBitmapa, 0, 0);
+            pbPlatno.Invalidate();
+ 
         }
-
-       
 
         //------------------------------------------
         //menu - uložit soubor
@@ -143,9 +189,9 @@ namespace Grafeditor
             lstrFileName = saveFileDialog1.FileName + ".png";
 
             //uloit obrázek
-            mobjBitmapa.Save(lstrFileName,ImageFormat.Png);
+            mobjBitmapa.Save(lstrFileName, ImageFormat.Png);
         }
-        
+
         //------------------------------------------
         //menu - otevřít soubor
         //------------------------------------------
@@ -159,13 +205,14 @@ namespace Grafeditor
 
             //otevřít z disku
             mobjBitmapa = new Bitmap(lstrFileName);
-
-
-            //bitmapa na screen
-            //mobjGrafika.DrawImage(mobjBitmapa, 0, 0);
+            mobjGrafika = Graphics.FromImage(mobjBitmapa);
             pbPlatno.Image = mobjBitmapa;
-        }
+            pbPlatno.Invalidate();
 
+        }
+        //------------------------------------------
+        //menu - zavřít program
+        //------------------------------------------
         private void konecToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Application.Exit();
@@ -175,74 +222,98 @@ namespace Grafeditor
         //změny barev
         //------------------------------------------
 
-        private void pbRed_Click(object sender, EventArgs e)
+        //červená barva
+        private void pbRed_MouseDown(object sender, MouseEventArgs e)
         {
-            //červená barva
-            if (Control.MouseButtons == MouseButtons.Left)
-                pbAktualniBarva.BackColor = Color.Red;
-
-            else if (Control.MouseButtons == MouseButtons.Right)
-                pbBarvaPozadí.BackColor = Color.Red; 
             
-        }
+            if (e.Button == MouseButtons.Left)
+            {
+                hlavniBarva = Color.Red;
+                pbAktualniBarva.BackColor = Color.Red;
+            }
 
-        private void pbYellow_Click(object sender, EventArgs e)
+            else if (e.Button == MouseButtons.Right)
+            {
+                vedlejsiBarva = Color.Red;
+                pbBarvaPozadí.BackColor = Color.Red;
+            }
+        }
+        //žlutá barva
+        private void pbYellow_MouseDown(object sender, MouseEventArgs e)
         {
-            //žlutá barva
-            if (Control.MouseButtons == MouseButtons.Left)
+            
+            if (e.Button == MouseButtons.Left)
+            {
+                hlavniBarva = Color.Yellow;
                 pbAktualniBarva.BackColor = Color.Yellow;
+            }
 
-            else if (Control.MouseButtons == MouseButtons.Right)
+            else if (e.Button == MouseButtons.Right)
+            {
+                vedlejsiBarva = Color.Yellow;
                 pbBarvaPozadí.BackColor = Color.Yellow;
+            }
         }
 
-        private void pbBlue_Click(object sender, EventArgs e)
+        //modrá barva
+        private void pbBlue_MouseDown(object sender, MouseEventArgs e)
         {
-            //modrá barva
-            if (Control.MouseButtons == MouseButtons.Left)
+            
+            if (e.Button == MouseButtons.Left)
+            {
+                hlavniBarva = Color.Blue;
                 pbAktualniBarva.BackColor = Color.Blue;
+            }
 
-            else if (Control.MouseButtons == MouseButtons.Right)
+            else if (e.Button == MouseButtons.Right)
+            {
+                vedlejsiBarva = Color.Blue;
                 pbBarvaPozadí.BackColor = Color.Blue;
+            }
         }
 
-        private void pbWhite_Click(object sender, EventArgs e)
+        //bílá barva
+        private void pbWhite_MouseDown(object sender, MouseEventArgs e)
         {
-            //bílá barva
-            if (Control.MouseButtons == MouseButtons.Left)
+            
+            if (e.Button == MouseButtons.Left)
+            {
+                hlavniBarva = Color.White;
                 pbAktualniBarva.BackColor = Color.White;
+            }
 
-            else if (Control.MouseButtons == MouseButtons.Right)
+            else if (e.Button == MouseButtons.Right)
+            {
+                vedlejsiBarva = Color.White;
                 pbBarvaPozadí.BackColor = Color.White;
+            }
         }
 
-        private void pbBlack_Click(object sender, EventArgs e)
+        //černá barva
+        private void pbBlack_MouseDown(object sender, MouseEventArgs e)
         {
-            //černá barva
-            if (Control.MouseButtons == MouseButtons.Left)
+            
+            if (e.Button == MouseButtons.Left)
+            {
+                hlavniBarva = Color.Black;
                 pbAktualniBarva.BackColor = Color.Black;
+            }
 
-            else if (Control.MouseButtons == MouseButtons.Right)
+            else if (e.Button == MouseButtons.Right)
+            {
+                vedlejsiBarva = Color.Black;
                 pbBarvaPozadí.BackColor = Color.Black;
+            }
         }
 
-        private void btMore_Click(object sender, EventArgs e)
-        {
-
-        }
         //------------------------------------------
-        //změny barvy aktuální hlavní barvy a barvy pozadí
+        //nastavení tloušťky čáry
         //------------------------------------------
-        private void pbAktualniBarva_BackColorChanged(object sender, EventArgs e)
+        private void tbTloustka_Scroll(object sender, EventArgs e)
         {
-            //aktuální hlavní barva
-            hlavniBarva = pbAktualniBarva.BackColor;
-        }
-
-        private void pbBarvaPozadí_BackColorChanged(object sender, EventArgs e)
-        {
-            //aktuální vedlejší barva
-            vedlejsiBarva = pbBarvaPozadí.BackColor;
+            aktualniPero.Width = tbTloustka.Value;
+            peroObrys.Width = tbTloustka.Value + 2;
+            txtBoxTloustka.Text = tbTloustka.Value.ToString();
         }
     }
 }
